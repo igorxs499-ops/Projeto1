@@ -4,7 +4,7 @@
 
 ## Instalação
 
-**[Baixar APK Android 0.1.0](https://github.com/igorxs499-ops/Projeto1/releases/download/v0.1.0/Ashen-Requiem-0.1.0-arm64.apk)** · [Configuração e verificação para Android](android/README.md)
+**[Baixar APK Android 0.1.0](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/v0.1.0/android/Ashen-Requiem-0.1.0-arm64.apk)** · [Configuração e verificação para Android](android/README.md)
 
 - **Android ARM64**. O pacote exige Android 7.0 ou superior, arquitetura arm64-v8a e OpenGL ES 3.0 segundo o manifesto. Abra o APK com o instalador de pacotes do Android e siga as permissões do próprio dispositivo. O aplicativo usa uma assinatura de teste e roda na horizontal. Não requer uma conta nem conexão de rede. Compatibilidade e desempenho em aparelhos reais ainda precisam de medição.
 - **Windows x86-64**. Extraia o ZIP inteiro e abra `Ashen-Requiem.exe`. O binário é independente e não possui assinatura Authenticode. Foi gerado no Linux e não foi executado em um PC Windows.
