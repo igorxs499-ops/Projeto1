@@ -1,0 +1,6 @@
+.godot/
+*.translation
+assets/*.glb.import
+assets/*.png
+assets/*.png.import
+interface/*.import
