@@ -1,0 +1,5 @@
+.godot/
+*.blend[0-9]
+*.keystore
+__pycache__/
+builds/

@@ -1,0 +1,28 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: 7076df8c9c858824219a890f7dd959b2e70238c723d22b600c0afaf0f938f0a1
+Signer #1 certificate SHA-1 digest: 7d369d4464d7dcc4287043072a44a1fc9410815e
+Signer #1 certificate MD5 digest: 5633e0dbf8fe428dc6029a99d9368b75
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 5a0473c0357c9562f7e981a5f2292f82ac6f5af3d2268f68d1e38a6baca5848f
+Signer #1 public key SHA-1 digest: 0d00b957484698cd4ca127488a0773c9c3be8b62
+Signer #1 public key MD5 digest: 65f6a0d2fb8fddf292922df47bc430c9
+zipalign 16K OK
+No errors detected in compressed data of Ashen-Requiem.apk.
+package: name='com.vaelthorn.ashenrequiem' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+application-label:'Ashen Requiem'
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.screen.landscape'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+native-code: 'arm64-v8a'
+e6552a1ac6f3c7c61f65a19058bc6e6b0cb8a9db75adb65ab3ab4374edefc1a7  Ashen-Requiem.apk

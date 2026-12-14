@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SHOT title draw=303.0 tris=209412.0
+SHOT create draw=321.0 tris=219264.0
+SHOT intro draw=440.0 tris=216750.0
+SHOT journey draw=509.0 tris=203888.0
+SHOT map draw=399.0 tris=197764.0
+SHOT bag draw=387.0 tris=196984.0
+SHOT duel draw=512.0 tris=209619.0
+SHOT zone0 draw=315.0 tris=142205.0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SHOT zone1 draw=336.0 tris=171467.0
+SHOT zone2 draw=326.0 tris=189081.0
+SHOT zone3 draw=323.0 tris=156449.0
+SHOT zone4 draw=343.0 tris=215113.0
+SHOT zone5 draw=296.0 tris=175005.0
