@@ -1,4 +1,12 @@
-# Relatório de testes • Ashen Requiem 0.1.0
+# Relatório de testes • Ashen Requiem
+
+## Versão 0.1.1 — Verdrak
+
+- `godot --headless --script tests/verdrak_collision.gd` executa 16 verificações. Inclui contato do raio com o piso, parede bloqueando o dano, acerto sem cobertura e interrupção do raio na morte. A malha deformada no Godot foi medida em 112 amostras. A menor altura foi 0,0347 m e a do último quadro amostrado foi 0,0353 m acima do piso. O teste também confirma a exibição do painel de vitória após a animação.
+- Os duelos da campanha foram repetidos com as entradas usuais de movimento, combate e magia. O percurso final derrota Verdrak e chega ao altar.
+- O APK `com.vaelthorn.ashenrequiem` versão 0.1.1, código 2, foi exportado para ARM64 com a assinatura de teste da 0.1.0. `apksigner`, `zipalign` e `unzip` verificaram o arquivo. A instalação e o desempenho em celular permanecem sem medição.
+
+## Versão 0.1.0
 
 **Resultado do pacote entregue** — 96 verificações de integração e 34 de movimento, interação e combate passaram na rodada final. A validação foi automatizada no Godot em Linux. A campanha não passou por uma sessão completa de teste humano. As verificações não garantem ausência de falhas.
 

@@ -30,6 +30,8 @@ run_test campaign -- --qa
 grep -q 'RESULT 96 PASS / 0 FAIL' "$build_dir/campaign.log"
 run_test journey --fixed-fps 60 --script tests/journey.gd
 grep -q 'FAILURES 0' "$build_dir/journey.log"
+run_test verdrak --script tests/verdrak_collision.gd
+grep -q 'RESULTADO .* 0 falhas' "$build_dir/verdrak.log"
 for platform in "$@"; do
     case "$platform" in
         Linux) file=Ashen-Requiem.x86_64 ;;

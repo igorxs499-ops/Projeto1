@@ -1,4 +1,12 @@
-# Ashen Requiem 0.1.0 • Situação do desenvolvimento
+# Ashen Requiem 0.1.1 • Situação do desenvolvimento
+
+## Atualização Verdrak
+
+- Verdrak substitui a Serpente no Abismo de Vaelthorn. O encontro continua liberando o acesso ao altar. A animação de morte foi revisada no Blender com a própria malha da versão Android e termina antes da exibição do painel de vitória.
+- O dragão usa volumes físicos aproximados ligados ao esqueleto para cabeça, pescoço, tronco, patas, cauda, estrutura das asas e membranas. O raio termina no primeiro impacto com cenário ou jogador e desaparece quando Verdrak morre. O corpo mantém os colisores após a queda.
+- A validação no Godot mediu 112 poses da queda na arena. O vértice mais baixo ficou cerca de 3,5 cm acima do piso. O APK 0.1.1 usa a assinatura de teste da versão 0.1.0. A instalação e a taxa de quadros em celular continuam pendentes. As instruções de reprodução estão em [TESTES.md](documentation/TESTES.md).
+
+## Fundação da versão 0.1.0
 
 **Estado em 14 de dezembro de 2026** — campanha curta, jogável do despertar ao epílogo, em versão alfa. A implementação atual concentra as seis regiões em setores compactos. O nível de acabamento, a quantidade de conteúdo e a validação em hardware ainda estão aquém da especificação de produção completa.
 

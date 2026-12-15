@@ -1,4 +1,6 @@
 extends Node3D
+const BREATH=preload("res://scripts/combat/verdrak_ray.gd")
+var rays=[]
 var shots=[]
 var g
 var pool=[]
@@ -66,21 +68,44 @@ func launch(p,dir,el,value,hostile,owner_node):
     a.light_color=color
     m.add_child(a)
     shots.append({"node":m,"v":dir.normalized()*(7.3 if hostile else 15.5),"e":el,"power":value,"evil":hostile,"owner":owner_node,"ttl":2.42})
+func breath(source,target,power):
+    var ray=BREATH.new()
+    ray.begin(source,g.hero,source.mouth().direction_to(target),power)
+    add_child(ray)
+    ray.advance(0.0)
+    rays.append(ray)
+
+func stop_breath(source) -> void:
+    for ray in rays.duplicate():
+        if ray.owner_boss==source:
+            ray.hide()
+            ray.queue_free()
+            rays.erase(ray)
+
 func tick(dt):
+    for ray in rays.duplicate():
+        ray.advance(dt)
+        if not ray.active_ray:rays.erase(ray)
     for s in shots.duplicate():
         var m=s.node
         var p=m.position
         s.ttl-=dt
-        var q=PhysicsRayQueryParameters3D.create(p,p+s.v*dt,1)
-        var stop=not get_world_3d().direct_space_state.intersect_ray(q).is_empty()
-        m.position+=s.v*dt
+        var end: Vector3=p+s.v*dt
+        var q=PhysicsRayQueryParameters3D.create(p,end,1)
+        q.hit_from_inside=true
+        var hit=get_world_3d().direct_space_state.intersect_ray(q)
+        var stop=not hit.is_empty()
+        m.position=hit.position if stop else end
+        if stop and hit.normal.length_squared()>.1:
+            m.position+=hit.normal*.18
         m.rotation.z+=dt*7
         if not stop:
             for target in ([g.hero] if s.evil else g.enemies):
                 if target.hp<=0 or (not s.evil and target.boss and not target.awake):continue
                 var center=target.position+Vector3.UP*1.15
                 var near=Geometry3D.get_closest_point_to_segment(center,p,m.position)
-                if near.distance_to(center)>.67*target.scale_factor:continue
+                if near.distance_to(center)>.67*target.scale_factor:
+                    if not target.has_method("intersects_shot") or not target.intersects_shot(p,m.position):continue
                 if s.evil:g.hero.receive(s.owner,s.power,23)
                 else:
                     target.hurt(s.power,29,s.e)

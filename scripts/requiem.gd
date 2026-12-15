@@ -4,6 +4,7 @@ const Record=preload("res://scripts/rpg/record.gd")
 const District=preload("res://scripts/world/district.gd")
 const Body=preload("res://scripts/combat/body.gd")
 const Pilgrim=preload("res://scripts/player/pilgrim.gd")
+const Dragon=preload("res://scripts/ai/verdrak.gd")
 const Enemy=preload("res://scripts/ai/sentinel.gd")
 const Effects=preload("res://scripts/combat/miracles.gd")
 var record=Record.new()
@@ -135,7 +136,7 @@ func assemble(preview=false):
     camera.update(self,.05)
     level.tick(0,hero.position)
 func spawn(id,p,chief=false):
-    var e=Enemy.new()
+    var e=Dragon.new() if chief and d.zone==5 else Enemy.new()
     scene.add_child(e)
     e.setup(self,id,p,chief)
     enemies.append(e)
@@ -201,7 +202,7 @@ func open(key):
     if hero and is_instance_valid(hero) and hero.art:
         hero.art.process_mode=Node.PROCESS_MODE_INHERIT if key in ["play","title","create","slots","death"] else Node.PROCESS_MODE_DISABLED
         for f in enemies:
-            f.art.process_mode=Node.PROCESS_MODE_INHERIT if key in ["play","death"] else Node.PROCESS_MODE_DISABLED
+            f.art.process_mode=Node.PROCESS_MODE_INHERIT if key in ["play","death"] or (key=="victory" and f.has_method("mouth")) else Node.PROCESS_MODE_DISABLED
 func save_game():
     if not is_instance_valid(hero) or hero.hp<=0 or mode in ["title","slots","create"]:return false
     var p=hero.position
@@ -383,6 +384,11 @@ func victory(foe):
         audio.play("peal9")
         save_game()
         open("victory")
+        if foe.has_method("mouth") and not is_test:
+            menus.hide()
+            await foe.mixer.animation_finished
+            if mode=="victory" and is_instance_valid(foe):
+                menus.show()
     else:
         d.dead.append(foe.tag)
         d.ore+=1
