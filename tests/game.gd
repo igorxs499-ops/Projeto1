@@ -42,8 +42,16 @@ func run() -> void:
 	touch.pressed = false
 	hud._input(touch)
 	await frames(12)
-	check(p.position.z<14.5 and p.position.z>12 and hud.stick==Vector2.ZERO,"Joystick e desaceleração")
-	p.position = Vector3(-1,.03,12)
+	check(p.position.z < game.initial.pos.z-1.5 and p.position.z > game.initial.pos.z-4.5 and hud.stick==Vector2.ZERO,"Joystick e desaceleração")
+	check(game.valley.soil.marks >= 2,"Pisadas originadas pelo controle de toque")
+	check(game.valley.grass_batches.size()>100 and game.valley.shrub_batches.size()>12 and game.valley.pine_batches.size()>30,"Instâncias das três bibliotecas")
+	var stamp := game.valley.soil as Trampling
+	var step_xz := Vector2(0,5)
+	stamp.imprint(step_xz,Vector2.UP)
+	var texel := Vector2i((step_xz-Trampling.ORIGIN)/Trampling.EXTENT*Vector2(Trampling.RESOLUTION))
+	var imprint := stamp.field.get_pixelv(texel)
+	check(imprint.r>.3 and imprint.g>.4,"Pressão e desenho da sola na textura")
+	p.position = game.yrsa.position + Vector3(1.25,.10,.35)
 	await frames(3)
 	hud.action("use")
 	check(game.mode=="talk","Conversa contextual")
@@ -53,7 +61,7 @@ func run() -> void:
 	hud.action("back")
 	hud.action("accept")
 	check(game.story.stage==1,"Aceitação")
-	p.position = Vector3(2,.03,8)
+	p.position = game.finds[0].position + Vector3.UP*.12
 	await frames(3)
 	hud.action("use")
 	check(game.story.loot == [0] and not game.finds[0].visible,"Coleta única")
@@ -64,12 +72,15 @@ func run() -> void:
 	hud.action("equip")
 	hud.action("back")
 	check(p.axe.visible and p.stats.x==25 and p.lens.current,"Câmera após bolsa")
-	p.position = Vector3(.1,.02,-2.2)
+	var road := Vector2(4.25,19.1)
+	p.position = Vector3(road.x,game.valley.foot_height(road.x,road.y)+.04,road.y)
+	p.yaw = PI
 	hud.stick = Vector2(0,-.92)
-	await frames(204)
+	await frames(220)
 	hud.stick = Vector2.ZERO
 	await frames(10)
-	check(p.position.z < -12 and p.position.y>-.15,"Travessia física da ponte")
+	check(p.position.z > 29.5 and p.position.y > .70 and p.is_on_floor(),"Travessia física do cais em %s" % [p.position])
+	p.yaw = 0
 	var foe: Sentry = game.foes[0]
 	p.position = foe.position+Vector3(0,0,1.65)
 	p.rig.rotation.y = PI
@@ -101,7 +112,7 @@ func run() -> void:
 		if p.hp < 55:
 			hud.action("heal")
 	check(boss.hp==0 and p.hp>0 and p.bag.first("voice")!="" and game.story.stage==2,"Guardião e relíquia")
-	p.position = Vector3(-1,.04,12)
+	p.position = game.yrsa.position + Vector3(1.25,.1,.35)
 	await frames(4)
 	hud.action("use")
 	hud.action("accept")
@@ -110,6 +121,7 @@ func run() -> void:
 	check(game.save(1),"Salvamento manual")
 	game.restore(game.initial)
 	game.restore(game.archive.load_slot(1))
+	check(game.valley.soil.marks==0,"Pisadas limpas ao carregar outra sessão")
 	check(game.story.stage==3 and game.story.dead==[0,1] and not game.finds[0].visible and p.bag.snapshot()==snap.bag,"Persistência da missão")
 	print("INTEGRAÇÃO ",count," | FALHAS ",failed)
 	quit(failed)

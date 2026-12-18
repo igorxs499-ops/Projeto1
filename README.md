@@ -1,16 +1,18 @@
-# NORDHEIM · 0.1.0
+# NORDHEIM · 0.2.0
 
 **O voto do barqueiro** é a primeira missão jogável do projeto. Uma campanha offline em terceira pessoa, com uma área curta de Midgard em desenvolvimento. O projeto usa Godot 4.7.2 estável, GDScript e Blender 4.3.2. Os modelos e as animações são protótipos internos.
 
-**[Baixar o APK do NORDHEIM para Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.1.0/android/Nordheim-0.1.0-arm64.apk)** · 43,3 MiB · [SHA-256](android/SHA256SUMS.txt)
+**[Baixar o APK de Salfrio 0.2 para Android ARM64](https://github.com/igorxs499-ops/Projeto1/releases/download/nordheim-v0.2.0/Nordheim-Salfrio-0.2-arm64.apk)** · [Arquivos da versão](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.2.0)
 
-Versão de desenvolvimento com assinatura de teste. A instalação e o desempenho ainda precisam de validação em aparelho Android. Para começar, selecione **Novo jogo** e fale com Yrsa na aldeia.
+A versão 0.2 integra o vilarejo de 13 construções ao mapa jogável. Os seis modelos de gramíneas, seis de arbustos e vinte variantes de pinheiro-silvestre são agrupados por setores. A grama dobra ao passar e o chão registra a pressão das botas durante a sessão.
 
-![Salfrio](documentation/capturas/play.png)
+O APK tem assinatura de desenvolvimento. A instalação e o desempenho ainda precisam de validação em aparelho Android.
+
+![Salfrio 0.2 no Godot](documentation/capturas/salfrio-0.2.jpg)
 
 ## Início rápido
 
-Abra este diretório no gerenciador de projetos do Godot 4.7.2, espere a importação e pressione F5. No menu, escolha **Novo jogo**. Aproxime-se da personagem assinalada pelo losango. Fale com Yrsa, aceite o pedido, colha raízes junto ao caminho e atravesse a ponte. Enfrente o vigia e o guardião da clareira. Depois volte até a barqueira para entregar a pedra. O objetivo muda ao concluir a missão.
+Abra este diretório no gerenciador de projetos do Godot 4.7.2, espere a importação e pressione F5. No menu, escolha **Novo jogo**. Aproxime-se da personagem assinalada pelo losango. Fale com Yrsa, aceite o pedido, colha raízes junto ao caminho e siga pelo portão norte. Enfrente o vigia e o guardião da clareira. Depois volte até a barqueira para entregar a pedra. O objetivo muda ao concluir a missão.
 
 No celular em paisagem, arraste na esquerda para andar e na direita para girar a câmera. Desloque totalmente o direcional para correr. Segure Defesa para bloquear. Inicie a defesa até 230 ms antes do impacto para aparar. O golpe pesado consome 36 de resistência e o leve consome 16. Selecione Alvo ao se aproximar de um inimigo. O botão de diálogo ou coleta aparece por proximidade. Na Bolsa, arraste o modelo para girá-lo. Toque nas opções gráficas para alternar valores. Os ajustes são persistidos no aparelho.
 
@@ -33,8 +35,8 @@ No menu de pausa, **Salvar ou carregar** oferece um slot automático e dois manu
 - O ponto de entrada é `scenes/worlds/midgard.tscn`. O vale, a interface e os personagens são montados em tempo de execução. O editor mostra a raiz vazia até executar a cena.
 - `scripts/core` integra os sistemas. `scripts/combat/fighter.gd` articula as malhas e calcula alcance e oclusão. `scripts/ai` controla patrulha e ataque. `scripts/quests` guarda a progressão. A interface usa fontes próprias e desenho por código.
 - `resources/*.tres` define itens. `Bag` aplica lotes sobre cópias e `Gear` valida os vínculos. `Archive` usa variantes sem objetos e SHA-256 para detectar corrupção acidental. Não é um mecanismo contra adulteração deliberada.
-- `blender/Salfrio.blend` e `blender/oficina.py` contêm as fontes de 13 GLB. `blender -b -t 3 -P blender/oficina.py` regenera os arquivos de arte e substitui as exportações locais. `python tools/som.py` regenera o áudio com NumPy e SciPy.
-- Consulte [direção artística](documentation/DIRECAO.md), [relatório de validação](documentation/VALIDACAO.md), [fontes por tema](research/README.md) e [regras do projeto](AGENTS.md).
+- `assets/environments/salfrio` contém o GLB por conjunto de estruturas, a malha de terreno, a implantação e a grade de altura. `assets/vegetation/salfrio` contém as bibliotecas de jogo. Os três arquivos Blender da aldeia, gramíneas e arbustos acompanham esta versão. `python tools/som.py` regenera o áudio com NumPy e SciPy.
+- Consulte [direção artística](documentation/DIRECAO.md), [validação original](documentation/VALIDACAO.md), [pesquisa da vegetação e solo](research/environments/SALFRIO-VEGETACAO.md), [fontes por tema](research/README.md) e [regras do projeto](AGENTS.md).
 
 ## Verificação e medição
 

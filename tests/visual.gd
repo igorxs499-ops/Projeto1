@@ -10,12 +10,13 @@ func run() -> void:
 			g.hud.action("inspect")
 		elif m=="river":
 			g.screen("play")
-			g.hero.position = Vector3(0,.01,-3.6)
+			g.hero.position = Vector3(4.3,.99,28.4)
 			g.hero.yaw = -.61
 			g.hero.pivot.rotation.y = -.61
 			g.hero.pitch = -.23
 		elif m=="forest" or m=="battle":
-			g.hero.position = Vector3(0,.01,-18 if m=="forest" else -24.2)
+			var z := -46.4 if m=="forest" else -48.3
+			g.hero.position = Vector3(-1.6,g.valley.foot_height(-1.6,z)+.075,z)
 			g.hero.yaw = 0
 			g.hero.pivot.rotation.y = 0
 			g.hero.pitch = -.075

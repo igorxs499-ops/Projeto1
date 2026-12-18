@@ -38,18 +38,18 @@ func _ready() -> void:
 	add_child(sound)
 	add_child(hero)
 	hero.setup(sound)
-	hero.position = Vector3(0,.06,16)
+	hero.position = valley.landmark("spawn")
 	add_child(yrsa)
 	yrsa.build(sound,Color("396160"),.97)
 	yrsa.axe.visible = false
 	yrsa.shield.visible = false
-	yrsa.position = Vector3(-2.3,0,11.7)
+	yrsa.position = valley.landmark("yrsa")
 	yrsa.rig.rotation.y = .47
 	for i: int in 2:
 		var foe := Sentry.new()
 		foes.append(foe)
 		add_child(foe)
-		foe.setup(sound,Vector3(.5,0,-28 if i==1 else -15),i==1)
+		foe.setup(sound,valley.landmark("boss" if i==1 else "minor"),i==1)
 	_pickups()
 	add_child(preview_camera)
 	add_child(mannequin)
@@ -95,7 +95,7 @@ func _ready() -> void:
 func _apply() -> void:
 	q.apply(get_viewport())
 	valley.quality(q)
-	hero.lens.far = maxf(q.get_value(3),150.0)
+	hero.lens.far = maxf(q.get_value(3),345.0)
 	if hud:
 		hud.queue_redraw()
 
@@ -151,16 +151,16 @@ func notify_info(msg: String) -> void:
 	notice_t = 2.4
 
 func _pickups() -> void:
-	for pos: Vector3 in [Vector3(2,0,8),Vector3(-2.2,0,1),Vector3(2,0,-16),Vector3(-2.6,0,-23)]:
+	for point: Array in valley.plan.finds:
 		var item: Node3D = preload("res://assets/vegetation/raiz.glb").instantiate() if finds.size()%2==0 else preload("res://assets/environments/ferro.glb").instantiate()
-		item.position = pos
+		item.position = Valley.vector(point)
 		item.scale = Vector3.ONE*1.38
 		add_child(item)
 		finds.append(item)
 
 func snapshot() -> Dictionary:
 	return {"version":Archive.VERSION,"time":Time.get_datetime_string_from_system(false,true),
-		"pos":hero.position,"hp":hero.hp,"bag":hero.bag.snapshot(),"quest":story.stage,
+		"area":"salfrio-v2","pos":hero.position,"hp":hero.hp,"bag":hero.bag.snapshot(),"quest":story.stage,
 		"dead":story.dead.duplicate(),"loot":story.loot.duplicate()}
 
 func save(slot: int) -> bool:
@@ -177,7 +177,8 @@ func restore(data: Dictionary) -> void:
 		return
 	hero.bag.restore(data.bag)
 	hero.hp = data.hp
-	hero.position = data.pos
+	hero.position = data.pos if data.get("area") == "salfrio-v2" else valley.landmark("spawn")
+	valley.soil.clear()
 	hero.velocity = Vector3.ZERO
 	hero.stamina = 100
 	hero.yaw = 0
@@ -244,7 +245,9 @@ func _physics_process(dt: float) -> void:
 	if mode != "play" or bench:
 		return
 	var input: Vector2 = hud.direction()
+	var previous := hero.position
 	hero.walk(dt,input,pending,hud.guard(),hud.sprint())
+	valley.walk(previous,hero.position,hero.is_on_floor())
 	pending.clear()
 	yrsa.pose(dt,0)
 	var gap := hero.position.distance_to(yrsa.position)
@@ -280,9 +283,9 @@ func _physics_process(dt: float) -> void:
 		if hero.hp<=0:
 			screen("dead")
 			return
-	valley.snow.position = hero.position+Vector3(0,5,-2)
-	if hero.position.y < -4:
+	if hero.position.y < .23:
 		hero.position = initial.pos
+		hero.velocity = Vector3.ZERO
 
 func start_bench(seconds: float) -> void:
 	bench = true
@@ -312,8 +315,10 @@ func _process(dt: float) -> void:
 	if bench:
 		gauge.tick()
 		var t := gauge.measured*.29
-		preview_camera.position = Vector3(2.1*sin(t),2.75+.78*cos(t),-4+22*cos(t*.65))
-		preview_camera.look_at(Vector3(0,1.25,preview_camera.position.z-12),Vector3.UP)
+		var x := 2.1*sin(t)
+		var z := -4+22*cos(t*.65)
+		preview_camera.position = Vector3(x,valley.foot_height(x,z)+2.75+.78*cos(t),z)
+		preview_camera.look_at(Vector3(0,valley.foot_height(0,z-12)+1.25,z-12),Vector3.UP)
 		if gauge.measured >= bench_length and gauge.times.size()>0:
 			end_bench()
 	hud.queue_redraw()

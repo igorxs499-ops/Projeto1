@@ -34,7 +34,10 @@ func _read(file: String) -> Dictionary:
 func valid(data: Dictionary) -> bool:
 	if data.get("version") != VERSION or not data.get("bag") is Dictionary or not Bag.new().restore(data.bag):
 		return false
-	if not data.get("pos") is Vector3 or not data.pos.is_finite() or absf(data.pos.x) > 30 or absf(data.pos.z) > 46 or absf(data.pos.y) > 10:
+	if not data.get("pos") is Vector3 or not data.pos.is_finite():
+		return false
+	var limit := Vector3(65,45,64) if data.get("area") == "salfrio-v2" else Vector3(30,10,46)
+	if absf(data.pos.x)>limit.x or absf(data.pos.y)>limit.y or absf(data.pos.z)>limit.z:
 		return false
 	if not data.get("hp") is int or data.hp < 1 or data.hp > 100 or not data.get("quest") in [0,1,2,3]:
 		return false
