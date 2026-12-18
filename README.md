@@ -2,7 +2,7 @@
 
 **O voto do barqueiro** é a primeira missão jogável do projeto. Uma campanha offline em terceira pessoa, com uma área curta de Midgard em desenvolvimento. O projeto usa Godot 4.7.2 estável, GDScript e Blender 4.3.2. Os modelos e as animações são protótipos internos.
 
-**[Baixar o APK de Salfrio 0.2 para Android ARM64](https://github.com/igorxs499-ops/Projeto1/releases/download/nordheim-v0.2.0/Nordheim-Salfrio-0.2-arm64.apk)** · [Arquivos da versão](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.2.0)
+**[Baixar o APK de Salfrio 0.2 para Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.2.0-midia/android/nordheim-v0.2.0/Nordheim-Salfrio-0.2-arm64.apk)** · [Arquivos da versão](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.2.0)
 
 A versão 0.2 integra o vilarejo de 13 construções ao mapa jogável. Os seis modelos de gramíneas, seis de arbustos e vinte variantes de pinheiro-silvestre são agrupados por setores. A grama dobra ao passar e o chão registra a pressão das botas durante a sessão.
 
