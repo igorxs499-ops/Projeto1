@@ -1,5 +1,10 @@
 .godot/
-*.blend[0-9]
+builds/*
+!builds/.gdignore
+*.blend[0-9]*
 *.keystore
+*.jks
+*.apk
+*.aab
 __pycache__/
-builds/
+export_credentials.cfg

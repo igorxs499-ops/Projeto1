@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemSpec" format=3]
+[ext_resource type="Script" path="res://scripts/inventory/item.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/weapons/machado.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+code = "axe"
+title = "Machado do vau"
+story = "O ferreiro gravou na lâmina os dois caminhos do rio."
+category = "Armas"
+grams = 1580
+price = 24
+max_stack = 1
+slot = "principal"
+attack = 19
+defense = 0
+healing = 0
+rarity = 1
+model = ExtResource("2")

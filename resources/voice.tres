@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemSpec" format=3]
+[ext_resource type="Script" path="res://scripts/inventory/item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+code = "voice"
+title = "Voz de âmbar"
+story = "Ouve-se a voz do remador quando a pedra toca a água."
+category = "Missão"
+grams = 90
+price = 0
+max_stack = 1
+slot = ""
+attack = 0
+defense = 0
+healing = 0
+rarity = 3

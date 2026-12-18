@@ -1,15 +1,13 @@
-; Ashen Requiem
 config_version=5
 
 [application]
-config/name="Ashen Requiem"
-config/version="0.1.0"
-run/main_scene="res://scenes/requiem.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://assets/ui/sigil.svg"
-boot_splash/bg_color=Color(0.024,0.035,0.055,1)
-boot_splash/show_image=false
+config/name="NORDHEIM"
 config/quit_on_go_back=false
+config/version="0.1.0"
+config/features=PackedStringArray("4.7", "Mobile")
+run/main_scene="res://scenes/worlds/midgard.tscn"
+config/icon="res://assets/ui/selo.svg"
+boot_splash/bg_color=Color(0.027,0.06,0.085,1)
 
 [display]
 window/size/viewport_width=1280
@@ -17,19 +15,15 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=0
+window/vsync/vsync_mode=0
+
+[internationalization]
+locale/fallback="pt_BR"
 
 [rendering]
-renderer/rendering_method="gl_compatibility"
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
 rendering_device/fallback_to_opengl3=true
-renderer/rendering_method.android="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
-textures/vram_compression/import_s3tc_bptc=true
-textures/default_filters/anisotropic_filtering_level=2
-anti_aliasing/quality/msaa_3d=1
-anti_aliasing/quality/msaa_3d.mobile=0
 lights_and_shadows/directional_shadow/size=2048
-lights_and_shadows/directional_shadow/size.mobile=1024
-
-[input_devices]
-pointing/emulate_mouse_from_touch=true
+anti_aliasing/quality/msaa_3d=0

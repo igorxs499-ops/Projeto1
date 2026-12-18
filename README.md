@@ -1,50 +1,54 @@
-# Ashen Requiem • O pacto das cinzas
+# NORDHEIM · 0.1.0
 
-**Versão 0.1.0 para testes — campanha curta em português.** Seis reis dividiram a Chama Primordial e começaram a cobrar dos súditos as horas de vida que lhes faltavam. A testemunha do pacto desperta em um cemitério de Vaelthorn. Quem vai pagar pela próxima manhã?
+**O voto do barqueiro** é a primeira missão jogável do projeto. Uma campanha offline em terceira pessoa, com uma área curta de Midgard em desenvolvimento. O projeto usa Godot 4.7.2 estável, GDScript e Blender 4.3.2. Os modelos e as animações são protótipos internos.
 
-## Instalação
+![Salfrio](documentation/capturas/play.png)
 
-**[Baixar APK Android 0.1.0](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/v0.1.0/android/Ashen-Requiem-0.1.0-arm64.apk)** · [Configuração e verificação para Android](android/README.md)
+## Início rápido
 
-- **Android ARM64**. O pacote exige Android 7.0 ou superior, arquitetura arm64-v8a e OpenGL ES 3.0 segundo o manifesto. Abra o APK com o instalador de pacotes do Android e siga as permissões do próprio dispositivo. O aplicativo usa uma assinatura de teste e roda na horizontal. Não requer uma conta nem conexão de rede. Compatibilidade e desempenho em aparelhos reais ainda precisam de medição.
-- **Windows x86-64**. Extraia o ZIP inteiro e abra `Ashen-Requiem.exe`. O binário é independente e não possui assinatura Authenticode. Foi gerado no Linux e não foi executado em um PC Windows.
-- **Linux x86-64**. Extraia o ZIP, abra um terminal na pasta extraída e execute `chmod +x Ashen-Requiem.x86_64` seguido de `./Ashen-Requiem.x86_64`. O padrão é OpenGL. Em uma GPU Vulkan compatível, o perfil opcional usa `./Ashen-Requiem.x86_64 --rendering-method forward_plus`. O mesmo argumento é aceito no Windows. No teste com Vulkan emulado por software, o processo chegou ao jogo e travou ao encerrar. Prefira o padrão até validar em sua GPU.
-- **Projeto**. Extraia o código e importe `project.godot` com Godot 4.7.2 padrão. Aguarde o fim da primeira importação e pressione F5. Os GLBs já estão exportados. O Blender só é necessário para editar ou gerar novamente as malhas e os clipes.
+Abra este diretório no gerenciador de projetos do Godot 4.7.2, espere a importação e pressione F5. No menu, escolha **Novo jogo**. Aproxime-se da personagem assinalada pelo losango. Fale com Yrsa, aceite o pedido, colha raízes junto ao caminho e atravesse a ponte. Enfrente o vigia e o guardião da clareira. Depois volte até a barqueira para entregar a pedra. O objetivo muda ao concluir a missão.
 
-## Primeiros passos
+No celular em paisagem, arraste na esquerda para andar e na direita para girar a câmera. Desloque totalmente o direcional para correr. Segure Defesa para bloquear. Inicie a defesa até 230 ms antes do impacto para aparar. O golpe pesado consome 36 de resistência e o leve consome 16. Selecione Alvo ao se aproximar de um inimigo. O botão de diálogo ou coleta aparece por proximidade. Na Bolsa, arraste o modelo para girá-lo. Toque nas opções gráficas para alternar valores. Os ajustes são persistidos no aparelho.
 
-1. Selecione **Nova jornada**, escolha um dos três espaços e personalize a testemunha. O Vigia começa com mais defesa, o Errante favorece ataques fortes e o Oráculo usa magia com eficiência.
-2. Aproxime-se de Iria, à direita do arco. Use o comando que aparece perto dela. Siga o losango dourado no alto da tela. Ele aponta para o objetivo atual. Há uma inscrição à esquerda do cemitério e uma urna entre as lápides do lado oposto.
-3. Encontre o selo regional junto à ruína. Ao atravessar o portão, o guardião despertará. O círculo acima do inimigo antecipa o ataque. Um bloqueio iniciado pouco antes do impacto permite um contra-ataque.
-4. Após a vitória, suba os degraus e interaja com o altar ao fundo da arena. No mapa, é possível voltar a regiões já visitadas quando estiver fora de combate.
-5. O santuário do início de cada região restaura as barras e reabastece o frasco até três doses. O menu de pausa permite salvar, distribuir pontos, aprender habilidades, forjar, encantar, consultar o mapa e ler inscrições recuperadas.
+| Comando | PC | Controle |
+|---|---|---|
+| Andar e correr | WASD e Shift | Analógico esquerdo e botão L3 |
+| Câmera | Arrastar com botão central | Analógico direito |
+| Ataque e ataque pesado | F ou clique esquerdo, R | X, RB |
+| Bloqueio e aparo | G ou botão direito | LB |
+| Esquiva e salto | Q, Espaço | B, A |
+| Fixar alvo | Tab | R3 |
+| Interagir e curar | E, H | Y, direcional para cima |
+| Bolsa e pausa | I, Esc | Select, Start |
+| Escolher no menu | Mouse ou setas e Enter | Direcional e A, B volta |
 
-## Controles
+No menu de pausa, **Salvar ou carregar** oferece um slot automático e dois manuais. O automático registra início, coleta, missão, derrotas de inimigos, comércio e suspensão no Android. Continuar abre o automático. Para escolher outro registro, use Carregar jogo. O salvamento usa a pasta de dados do aplicativo.
 
-| Ação | Teclado e mouse | Controle padrão Xbox |
-| --- | --- | --- |
-| Mover e olhar | WASD e mouse | Analógicos |
-| Ataque leve em sequência | Botão esquerdo ou K | X |
-| Ataque forte | Segurar e soltar H | Segurar e soltar Y |
-| Defesa e aparo | Botão direito ou B | LB |
-| Esquiva | Espaço | B |
-| Focar inimigo | Q ou botão central | R3 |
-| Correr | Shift | L3 |
-| Saltar | V | Direcional para baixo |
-| Agachar | C | Disponível no toque ou teclado |
-| Interagir e confirmar | E | A |
-| Conjurar e trocar magia | F e T | RB e direcional para a direita |
-| Elixir | R | Direcional para cima |
-| Inventário | I | Direcional para a esquerda |
-| Mapa e diário | M e J | Menu de pausa |
-| Menu e retorno | Esc ou Tab | Start e B |
+## Código e arte
 
-Na tela de toque, arraste à esquerda para mover e à direita para olhar. Leve o direcional ao limite para correr. O círculo grande com a lâmina ataca e o menor acima carrega o golpe forte. As duas setas esquivam, o escudo bloqueia, o losango conjura e as setas cruzadas mudam a magia. O comando de interação surge no centro inferior quando algo está ao alcance. A pausa fica no canto superior direito. A sensibilidade, os volumes, as sombras, o clima e a escala 3D podem ser ajustados em Opções.
+- O ponto de entrada é `scenes/worlds/midgard.tscn`. O vale, a interface e os personagens são montados em tempo de execução. O editor mostra a raiz vazia até executar a cena.
+- `scripts/core` integra os sistemas. `scripts/combat/fighter.gd` articula as malhas e calcula alcance e oclusão. `scripts/ai` controla patrulha e ataque. `scripts/quests` guarda a progressão. A interface usa fontes próprias e desenho por código.
+- `resources/*.tres` define itens. `Bag` aplica lotes sobre cópias e `Gear` valida os vínculos. `Archive` usa variantes sem objetos e SHA-256 para detectar corrupção acidental. Não é um mecanismo contra adulteração deliberada.
+- `blender/Salfrio.blend` e `blender/oficina.py` contêm as fontes de 13 GLB. `blender -b -t 3 -P blender/oficina.py` regenera os arquivos de arte e substitui as exportações locais. `python tools/som.py` regenera o áudio com NumPy e SciPy.
+- Consulte [direção artística](documentation/DIRECAO.md), [relatório de validação](documentation/VALIDACAO.md), [fontes por tema](research/README.md) e [regras do projeto](AGENTS.md).
 
-## Salvamentos
+## Verificação e medição
 
-Os dados ficam em `user://` na pasta do aplicativo. O jogo usa três espaços, arquivos temporários, hash de conteúdo e uma cópia anterior com extensão `.bak`. O progresso é local. Desinstalar pode remover as partidas. A chave privada usada para o APK de teste ficou fora da distribuição. Um APK recompilado com outra assinatura não pode atualizar a instalação existente diretamente.
+Execute na raiz com a versão indicada do Godot no PATH.
 
-## Produção
+```sh
+tools/qa.sh
+godot --audio-driver Dummy --rendering-method mobile -s tests/visual.gd
+godot --rendering-method mobile --resolution 854x480 --audio-driver Dummy -- --bench --profile=0 --seconds=30
+godot --rendering-method gl_compatibility --resolution 854x480 --audio-driver Dummy -- --bench --profile=0 --seconds=30
+```
 
-Consulte [o processo de compilação](documentation/BUILD.md), [a situação do desenvolvimento](DEVELOPMENT_STATUS.md) e [o relatório de testes](documentation/TESTES.md). As licenças de Godot e da fonte Cinzel estão em `documentation/`. Modelos, efeitos, texturas e música foram gerados para este projeto por meio dos scripts incluídos.
+A captura usa um dispositivo de renderização e uma tela real ou virtual. A opção --headless usa o driver gráfico fictício, adequado apenas aos testes de lógica. O percurso de `benchmarks/travessia.tscn` aceita perfis de 0 a 5. O relatório mais recente fica em `user://benchmark.json`. Copie-o após cada corrida. A cena de medição move a câmera e mantém o combate suspenso.
+
+Para Android, configure JDK, SDK Android, plataforma, ferramentas de compilação 36.0.0 e os templates 4.7.2 no editor. Use ANDROID_HOME e execute `tools/apk.sh` após importar o projeto. O script exporta e verifica uma versão debug. As chaves ficam fora do Git. Para PC, use `godot --headless --export-debug Linux` ou `godot --headless --export-debug Windows`.
+
+Para o ensaio de 30 minutos, abra a versão debug em um aparelho de teste autorizado, execute `tools/device.sh` em um computador com ADB e inicie a medição prolongada nas configurações. O script lê dados disponíveis via ADB e grava em builds/. Verifique a hora do JSON para excluir uma medição anterior. Anote brilho, carga, alimentação, resolução, versão Android e temperatura ambiente. O estado térmico e a bateria são indicadores. Medir a GPU com captura própria e o consumo energético com instrumentação adequada.
+
+## Licenças
+
+Motor Godot sob licença MIT em `resources/NOTICE.txt`. Fontes Cinzel e Lato com arquivos OFL em `assets/ui`. As texturas e a iluminação de ambiente do Poly Haven são CC0. Veja o manifesto de procedência em research/. O pacote não concede uma licença aberta geral ao jogo. Revisar avisos de terceiros antes da distribuição comercial.
