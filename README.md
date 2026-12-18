@@ -2,6 +2,10 @@
 
 **O voto do barqueiro** é a primeira missão jogável do projeto. Uma campanha offline em terceira pessoa, com uma área curta de Midgard em desenvolvimento. O projeto usa Godot 4.7.2 estável, GDScript e Blender 4.3.2. Os modelos e as animações são protótipos internos.
 
+**[Baixar o APK do NORDHEIM para Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.1.0/android/Nordheim-0.1.0-arm64.apk)** · 43,3 MiB · [SHA-256](android/SHA256SUMS.txt)
+
+Versão de desenvolvimento com assinatura de teste. A instalação e o desempenho ainda precisam de validação em aparelho Android. Para começar, selecione **Novo jogo** e fale com Yrsa na aldeia.
+
 ![Salfrio](documentation/capturas/play.png)
 
 ## Início rápido
