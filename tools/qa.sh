@@ -15,5 +15,6 @@ verify() {
 verify import --headless --import
 verify unit --headless -s tests/suite.gd
 verify integration --headless --fixed-fps 60 -s tests/game.gd
+verify salfrio --headless --fixed-fps 60 -s tests/salfrio.gd
 verify boot --headless --quit-after 15
 verify touch --headless --quit-after 15 -- --touch

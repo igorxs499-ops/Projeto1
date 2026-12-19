@@ -17,7 +17,7 @@ var hit_sent := false
 var sound: Sound
 var joints := {}
 
-func build(audio: Sound, tint := Color.WHITE, size := 1.0) -> void:
+func build(audio: Sound, tint := Color.WHITE, size := 1.0, fitted := false) -> void:
 	sound = audio
 	collision_layer = 2
 	collision_mask = 3
@@ -41,15 +41,31 @@ func build(audio: Sound, tint := Color.WHITE, size := 1.0) -> void:
 				if tint != Color.WHITE and m.resource_name.begins_with("manto"):
 					m.albedo_color = tint
 				joint.set_surface_override_material(i,m)
-	axe = Bag.CATALOG.axe.model.instantiate()
-	shield = Bag.CATALOG.shield.model.instantiate()
-	joints.HandR.add_child(axe)
-	joints.HandL.add_child(shield)
-	axe.rotation.x = .88
-	for part: MeshInstance3D in shield.find_children("*","MeshInstance3D") + axe.find_children("*","MeshInstance3D"):
-		for i: int in part.mesh.get_surface_count():
-			var m: StandardMaterial3D = part.mesh.surface_get_material(i)
-			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if fitted:
+		axe = _mount(Bag.CATALOG.axe.model,joints.HandR,"MachadoEquipado",
+			Vector3(-.022,.162,-.001),.78,PI*.5)
+		shield = _mount(Bag.CATALOG.shield.model,joints.HandL,"EscudoEquipado",
+			Vector3(0,0,-.061),.875,PI*.5)
+	else:
+		axe = preload("res://assets/weapons/machado.glb").instantiate()
+		shield = preload("res://assets/armor/escudo.glb").instantiate()
+		axe.name = "MachadoEquipado"
+		shield.name = "EscudoEquipado"
+		joints.HandR.add_child(axe)
+		joints.HandL.add_child(shield)
+	axe.rotation.x = .73
+
+func _mount(scene: PackedScene, hand: Node3D, label: String,
+		grip: Vector3, scale_factor: float, yaw: float) -> Node3D:
+	var mount := Node3D.new()
+	mount.name = label
+	hand.add_child(mount)
+	mount.position = Vector3(0,-.024,.012)
+	var model := scene.instantiate() as Node3D
+	var rotation_basis := Basis(Vector3.UP,yaw).scaled(Vector3.ONE*scale_factor)
+	model.transform = Transform3D(rotation_basis,-(rotation_basis*grip))
+	mount.add_child(model)
+	return mount
 
 func facing() -> Vector3:
 	return rig.basis.z.normalized()
@@ -110,9 +126,12 @@ func pose(dt: float, speed: float, dodging := false) -> void:
 	joints.ArmR.rotation.x -= 1.34*wind+.39*swing
 	joints.ArmR.rotation.z = -.13-.66*wind
 	joints.ElbowR.rotation.x -= .83*wind-.51*swing
-	axe.rotation.x = .98+1.58*swing
-	joints.ArmL.rotation.z = .17
+	axe.rotation.x = .78+.65*swing
+	axe.rotation.z = .49-.35*wind
+	shield.rotation.x = .10*sway
+	joints.ArmL.rotation.z = .19
+	joints.ArmL.rotation.y = 0.0
 	if blocked:
-		joints.ArmL.rotation.x = -1.15
-		joints.ArmL.rotation.y = -1.18
+		joints.ArmL.rotation.x = -.99
+		joints.ArmL.rotation.y = -1.06
 		joints.ElbowL.rotation.x = -.91

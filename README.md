@@ -1,14 +1,12 @@
-# NORDHEIM · 0.2.0
+# NORDHEIM · 0.3.0
+
+**[Baixar Salfrio 0.3 para Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.3.0-midia/android/nordheim-v0.3.0/Nordheim-Salfrio-0.3-arm64.apk)** · [Downloads e notas da prévia](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.3.0)
 
 **O voto do barqueiro** é a primeira missão jogável do projeto. Uma campanha offline em terceira pessoa, com uma área curta de Midgard em desenvolvimento. O projeto usa Godot 4.7.2 estável, GDScript e Blender 4.3.2. Os modelos e as animações são protótipos internos.
 
-**[Baixar o APK de Salfrio 0.2 para Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.2.0-midia/android/nordheim-v0.2.0/Nordheim-Salfrio-0.2-arm64.apk)** · [Arquivos da versão](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.2.0)
+A versão 0.3 integra fogo animado, colisões para a arquitetura e o mobiliário, soleiras transitáveis e novos encaixes para o machado e o escudo. A arquitetura usa lotes com um atlas compartilhado.
 
-A versão 0.2 integra o vilarejo de 13 construções ao mapa jogável. Os seis modelos de gramíneas, seis de arbustos e vinte variantes de pinheiro-silvestre são agrupados por setores. A grama dobra ao passar e o chão registra a pressão das botas durante a sessão.
-
-O APK tem assinatura de desenvolvimento. A instalação e o desempenho ainda precisam de validação em aparelho Android.
-
-![Salfrio 0.2 no Godot](documentation/capturas/salfrio-0.2.jpg)
+Salfrio integra o vilarejo de 13 construções ao mapa jogável. Os seis modelos de gramíneas, seis de arbustos e vinte variantes de pinheiro-silvestre são agrupados por setores. A grama dobra ao passar e o chão registra a pressão das botas durante a sessão.
 
 ## Início rápido
 
@@ -44,6 +42,7 @@ Execute na raiz com a versão indicada do Godot no PATH.
 
 ```sh
 tools/qa.sh
+godot --headless --fixed-fps 60 -s tests/salfrio.gd
 godot --audio-driver Dummy --rendering-method mobile -s tests/visual.gd
 godot --rendering-method mobile --resolution 854x480 --audio-driver Dummy -- --bench --profile=0 --seconds=30
 godot --rendering-method gl_compatibility --resolution 854x480 --audio-driver Dummy -- --bench --profile=0 --seconds=30

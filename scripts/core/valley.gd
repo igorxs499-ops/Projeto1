@@ -22,6 +22,13 @@ var grass := ShaderMaterial.new()
 var shrubs := ShaderMaterial.new()
 var plan: Dictionary
 var heights: PackedFloat32Array
+var settlement := SettlementCollision.new()
+var settlement_plan: Dictionary
+var facade := ShaderMaterial.new()
+var fires := ShaderMaterial.new()
+var interiors: Array[MeshInstance3D] = []
+var last_lamp_update := 0
+var max_lamps := 2
 
 func _ready() -> void:
 	plan = JSON.parse_string(FileAccess.get_file_as_string(BASE+"implantacao.json"))
@@ -32,6 +39,7 @@ func _ready() -> void:
 	_buildings()
 	_forest()
 	_weather()
+	_update_lamps(landmark("spawn"),true)
 
 func landmark(key: String) -> Vector3:
 	return vector(plan[key])
@@ -93,6 +101,8 @@ func _land() -> void:
 	for piece: MeshInstance3D in land.find_children("*","MeshInstance3D"):
 		piece.material_override = fine if piece.name.begins_with("SoloFino") else terrain
 		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if (piece.transform * piece.get_aabb()).end.y < .246:
+			piece.visible = false
 	var physics_heights := PackedFloat32Array()
 	physics_heights.resize(heights.size())
 	for row: int in WORLD_DEPTH:
@@ -132,18 +142,85 @@ func solid(pos: Vector3, size: Vector3, yaw := 0.0, pitch := 0.0) -> void:
 	solids.add_child(body)
 
 func _buildings() -> void:
-	for name_part: String in ["Casas","Praca","Cais"]:
-		_load_scene(BASE+name_part+".glb")
-	for row: Array in plan.collisions:
-		solid(vector(row),Vector3(row[3],row[4],row[5]),row[6],row[7] if row.size()>7 else 0.0)
-	for row: Array in plan.lights:
+	settlement_plan = JSON.parse_string(FileAccess.get_file_as_string(BASE+"lotes/cenario.json"))
+	add_child(settlement)
+	settlement.install(settlement_plan)
+	facade.shader = preload("res://shaders/arquitetura_salfrio.gdshader")
+	facade.set_shader_parameter("atlas",load(BASE+"lotes/arquitetura-cor.jpg"))
+	facade.set_shader_parameter("details",load(BASE+"lotes/arquitetura-normal.jpg"))
+	var architecture := _load_scene(BASE+"lotes/Lotes.glb")
+	for mesh: MeshInstance3D in architecture.find_children("*","MeshInstance3D"):
+		mesh.material_override = facade
+		if mesh.name.begins_with("Interior"):
+			interiors.append(mesh)
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		elif mesh.name.begins_with("Setor"):
+			mesh.lod_bias = .65
+	_fires()
+
+func _fires() -> void:
+	var sheet_path := "res://assets/vfx/fogo/chamas.png"
+	if not ResourceLoader.exists(sheet_path):
+		return
+	var sheet := load(sheet_path) as Texture2D
+	fires.shader = preload("res://shaders/fogo_salfrio.gdshader")
+	fires.set_shader_parameter("sheet",sheet)
+	var groups := {}
+	for i: int in settlement_plan.flames.size():
+		var row: Array = settlement_plan.flames[i]
+		var center := vector(row)
+		var scale := float(row[3])
+		var cell := settlement.sector_key(center)
+		if not groups.has(cell):
+			groups[cell] = []
+		groups[cell].append([center,scale,i])
 		var flame := OmniLight3D.new()
-		flame.position = vector(row)
-		flame.light_color = Color(row[4][0],row[4][1],row[4][2])
-		flame.light_energy = clampf(row[3]/125.0,.5,2.0)
-		flame.omni_range = clampf(row[3]/53.0,3.0,6.4)
+		flame.position = center+Vector3.UP*.43*scale
+		flame.light_color = Color("ff9749")
+		flame.light_energy = 1.38*scale
+		flame.omni_range = 1.7+3.5*scale
+		flame.visible = false
 		add_child(flame)
 		lamps.append(flame)
+	for cell: Vector2i in groups:
+		var bundle := MultiMeshInstance3D.new()
+		var card := QuadMesh.new()
+		card.size = Vector2(1.66,2.013)
+		var mesh := MultiMesh.new()
+		mesh.transform_format = MultiMesh.TRANSFORM_3D
+		mesh.use_custom_data = true
+		mesh.mesh = card
+		var sites: Array = groups[cell]
+		mesh.instance_count = sites.size()
+		for i: int in sites.size():
+			var row: Array = sites[i]
+			var origin: Vector3 = row[0]
+			var scale := .81*float(row[1])
+			var motion := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*scale),
+				origin+Vector3.UP*(.92*scale))
+			mesh.set_instance_transform(i,motion)
+			mesh.set_instance_custom_data(i,Color(fmod(float(row[2])*.631,4),0,0,1))
+		bundle.multimesh = mesh
+		bundle.material_override = fires
+		bundle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Mantém os limites conservadores para rotação do cartão ao acompanhar a câmera.
+		bundle.extra_cull_margin = 1.20
+		bundle.visibility_range_end = 34
+		add_child(bundle)
+
+func _update_lamps(viewer: Vector3, immediate := false) -> void:
+	var now := Time.get_ticks_msec()
+	if not immediate and now-last_lamp_update<250:
+		return
+	last_lamp_update = now
+	var active := lamps.duplicate()
+	active.sort_custom(func(a: OmniLight3D,b: OmniLight3D) -> bool:
+		return viewer.distance_squared_to(a.position)<viewer.distance_squared_to(b.position))
+	for i: int in active.size():
+		var lamp: OmniLight3D = active[i]
+		lamp.visible = i<max_lamps and viewer.distance_squared_to(lamp.position)<324
+		if lamp.visible:
+			lamp.light_energy = (.98+.16*sin(now*.017+lamp.position.x)+.06*sin(now*.039))*lamp.omni_range*.33
 
 func _leaf_material(material: ShaderMaterial, is_grass: bool) -> void:
 	material.shader = preload("res://shaders/folhagem_salfrio.gdshader")
@@ -161,7 +238,8 @@ func _forest() -> void:
 	for row: Array in plan.pine:
 		var p := Vector3(row[1],row[2],row[3])
 		if absf(p.x)<62.0 and p.z>-63.0:
-			solid(p+Vector3.UP*1.5,Vector3(.4,3,.4)*float(row[5]))
+			var size := float(row[5])
+			settlement.add_box(p+Vector3.UP*(1.1*size),Vector3(.32,2.4,.32)*size)
 
 func _plant(path: String, locations: Array, material: Material, output: Array[MultiMeshInstance3D], chunk: float, pines: bool) -> void:
 	var scene := load(path) as PackedScene
@@ -195,7 +273,9 @@ func _plant(path: String, locations: Array, material: Material, output: Array[Mu
 				node.multimesh.set_instance_transform(i,transforms[i])
 			node.material_override = material
 			node.lod_bias = .63 if pines else 1.4
-			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if pines else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var base := mesh.surface_get_material(0) as BaseMaterial3D
+			node.set_meta("pine_trunk",pines and base != null and base.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED)
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(node)
 			output.append(node)
 	assert(output.size()>0,"Biblioteca de vegetação sem malhas para "+path)
@@ -223,13 +303,18 @@ func walk(from: Vector3, to: Vector3, grounded: bool) -> void:
 	soil.update_walk(from,to,grounded)
 	grass.set_shader_parameter("walker",Vector2(to.x,to.z) if grounded else Vector2(200,200))
 	snow.position = to+Vector3(0,5,-2)
+	_update_lamps(to)
 
 func quality(q: Quality) -> void:
 	get_viewport().mesh_lod_threshold = [2.7,1.9,1.3,1.0,.85,.7][q.index]
 	sun.shadow_enabled = q.choices[2] != 0
 	sun.directional_shadow_max_distance = [12,20,38,65][q.choices[2]]
-	for i: int in lamps.size():
-		lamps[i].visible = i < int(q.get_value(8))
+	max_lamps = int(q.get_value(8))
+	facade.set_shader_parameter("relief",q.choices[1] > 0)
+	fires.set_shader_parameter("interpolate_frames",q.index > 0)
+	for mesh: MeshInstance3D in interiors:
+		mesh.visibility_range_end = [24.0,29.0,41.0,56.0,78.0,110.0][q.index]
+	_update_lamps(landmark("spawn"),true)
 	for batch: MultiMeshInstance3D in grass_batches:
 		batch.multimesh.visible_instance_count = ceili(batch.multimesh.instance_count*float(q.get_value(4))*.01)
 		batch.visibility_range_end = lerpf(17.0,44.0,float(q.get_value(4))*.01)
@@ -237,7 +322,9 @@ func quality(q: Quality) -> void:
 		batch.visibility_range_end = lerpf(31.0,77.0,float(q.get_value(4))*.01)
 	for batch: MultiMeshInstance3D in pine_batches:
 		batch.visibility_range_end = maxf(65.0,q.get_value(3))
-		batch.lod_bias = [.28,.46,.63,.78,.92,1.10][q.index]
+		batch.lod_bias = [.17,.26,.39,.57,.84,1.10][q.index]
+		var shadows := q.index>=4 or (q.index>=2 and bool(batch.get_meta("pine_trunk",false)))
+		batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	snow.amount = maxi(1,roundi(float(q.get_value(5))*.18))
 	snow.emitting = q.choices[5] > 0
 	snow.visible = snow.emitting

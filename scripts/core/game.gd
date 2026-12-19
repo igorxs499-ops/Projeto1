@@ -140,7 +140,9 @@ func inspect(code: String) -> void:
 		mannequin.add_child(object_mesh)
 		object_mesh.rotation.y = -1.25
 		object_mesh.scale = Vector3.ONE*1.64
-		object_mesh.position.y = .7 if code=="axe" else .97
+		object_mesh.position.y = .08 if code=="axe" else .97
+		if code=="shield":
+			object_mesh.rotation.y = -.36
 	preview_camera.fov = 38
 	preview_camera.position = mannequin.position+Vector3(0,1.14,3.9)
 	preview_camera.look_at(mannequin.position+Vector3.UP*.94,Vector3.UP)
@@ -308,10 +310,8 @@ func _process(dt: float) -> void:
 		hero.arm.rotation.x = -.06
 		hero.pivot.rotation.y = -.12
 	if mode == "bag" and is_instance_valid(double):
-		double.get_node("Vigia/Body/ArmR/ElbowR/HandR").visible = hero.axe.visible
-		double.get_node("Vigia/Body/ArmL/ElbowL/HandL").visible = hero.shield.visible
-		double.get_node("Vigia/Body/ArmR/ElbowR/HandR").get_child(0).visible = hero.axe.visible
-		double.get_node("Vigia/Body/ArmL/ElbowL/HandL").get_child(0).visible = hero.shield.visible
+		double.get_node("Vigia/Body/ArmR/ElbowR/HandR/MachadoEquipado").visible = hero.axe.visible
+		double.get_node("Vigia/Body/ArmL/ElbowL/HandL/EscudoEquipado").visible = hero.shield.visible
 	if bench:
 		gauge.tick()
 		var t := gauge.measured*.29
