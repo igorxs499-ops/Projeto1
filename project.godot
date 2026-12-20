@@ -3,7 +3,7 @@ config_version=5
 [application]
 config/name="NORDHEIM"
 config/quit_on_go_back=false
-config/version="0.3.0"
+config/version="0.4.0"
 config/features=PackedStringArray("4.7", "Mobile")
 run/main_scene="res://scenes/worlds/midgard.tscn"
 config/icon="res://assets/ui/selo.svg"

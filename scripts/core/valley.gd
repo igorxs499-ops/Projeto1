@@ -3,13 +3,12 @@ extends Node3D
 
 const BASE := "res://assets/environments/salfrio/"
 const FLORA := "res://assets/vegetation/salfrio/"
-const SKY := preload("res://assets/textures/qwantani_dawn_puresky_2k.hdr")
-const WATER := preload("res://assets/textures/snow_02_nor_gl_1k.jpg")
+const SKY := preload("res://assets/environments/glomma/serra.hdr")
 const WORLD_WIDTH := 169
 const WORLD_DEPTH := 121
 var env := Environment.new()
 var sun := DirectionalLight3D.new()
-var stream := ShaderMaterial.new()
+var river := preload("res://scripts/core/glomma.gd").new()
 var snow := CPUParticles3D.new()
 var lamps: Array[OmniLight3D] = []
 var grass_batches: Array[MultiMeshInstance3D] = []
@@ -58,23 +57,24 @@ func foot_height(x: float, z: float) -> float:
 func _light() -> void:
 	var we := WorldEnvironment.new()
 	env.background_mode = Environment.BG_SKY
-	var pano := PanoramaSkyMaterial.new()
-	pano.panorama = SKY
+	var pano := ShaderMaterial.new()
+	pano.shader = preload("res://shaders/serra_glomma.gdshader")
+	pano.set_shader_parameter("panorama", SKY)
 	env.sky = Sky.new()
 	env.sky.sky_material = pano
 	env.sky.radiance_size = Sky.RADIANCE_SIZE_128
-	env.sky_rotation.y = .27
-	env.background_energy_multiplier = .51
+	env.sky_rotation.y = 1.05
+	env.background_energy_multiplier = 1.05
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("b9c4cc")
 	env.ambient_light_energy = .56
 	env.ambient_light_sky_contribution = .04
 	env.fog_enabled = true
 	env.fog_light_color = Color("a0afb1")
-	env.fog_light_energy = .74
-	env.fog_density = .0057
+	env.fog_light_energy = .50
+	env.fog_density = .0034
 	env.fog_sky_affect = .16
-	env.fog_sun_scatter = .09
+	env.fog_sun_scatter = .035
 	we.environment = env
 	add_child(we)
 	sun.rotation_degrees = Vector3(-29,128,0)
@@ -116,17 +116,7 @@ func _land() -> void:
 	collider.shape = field
 	collider.position.z = -18.0
 	solids.add_child(collider)
-	_load_scene(BASE+"Relevo.glb")
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(1060,380)
-	var water := MeshInstance3D.new()
-	water.mesh = plane
-	water.position = Vector3(0,.25,170)
-	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	stream.shader = preload("res://shaders/fiorde_salfrio.gdshader")
-	stream.set_shader_parameter("wave",WATER)
-	water.material_override = stream
-	add_child(water)
+	add_child(river)
 	for side: int in [-1,1]:
 		solid(Vector3(side*65,5,-12),Vector3(1,40,130))
 	solid(Vector3(0,5,-63),Vector3(132,40,1))
@@ -328,6 +318,6 @@ func quality(q: Quality) -> void:
 	snow.amount = maxi(1,roundi(float(q.get_value(5))*.18))
 	snow.emitting = q.choices[5] > 0
 	snow.visible = snow.emitting
-	stream.set_shader_parameter("level",q.choices[7])
-	stream.set_shader_parameter("reflection",q.choices[6]>0)
+	river.surface.set_shader_parameter("level",q.choices[7])
+	river.surface.set_shader_parameter("reflection",q.choices[6]>0)
 	env.tonemap_mode = [Environment.TONE_MAPPER_LINEAR,Environment.TONE_MAPPER_FILMIC,Environment.TONE_MAPPER_ACES][q.choices[10]]

@@ -105,6 +105,10 @@ func refresh_slots() -> void:
 		saved.append(archive.load_slot(i))
 
 func screen(next: String) -> void:
+	if next == "river":
+		valley.river.begin()
+	elif mode == "river":
+		hero.lens.current = true
 	if next == "bag":
 		inspect("")
 		preview_camera.current = true
@@ -219,7 +223,9 @@ func _notification(what: int) -> void:
 		hud.action("back")
 
 func interaction() -> void:
-	if target == -2:
+	if target == -3:
+		screen("river")
+	elif target == -2:
 		screen("talk")
 	elif target>=0 and finds[target].visible:
 		var code := "root" if target%2==0 else "ore"
@@ -257,6 +263,9 @@ func _physics_process(dt: float) -> void:
 		yrsa.rig.rotation.y = lerp_angle(yrsa.rig.rotation.y,atan2(hero.position.x-yrsa.position.x,hero.position.z-yrsa.position.z),dt*4)
 	target = -2 if gap<2.85 else -1
 	prompt = "Falar com Yrsa" if target == -2 else ""
+	if valley.river.can_view(hero.position):
+		target = -3
+		prompt = "Explorar o Glomma"
 	for i: int in finds.size():
 		if finds[i].visible and finds[i].position.distance_to(hero.position)<1.94:
 			target = i
@@ -303,7 +312,9 @@ func _process(dt: float) -> void:
 	var real_dt := (now-prev_usec)*.000001 if prev_usec>0 else dt
 	prev_usec = now
 	notice_t = maxf(0,notice_t-dt)
-	if mode == "play" or bench:
+	if mode == "river":
+		valley.river.travel(dt)
+	if mode in ["play", "river"] or bench:
 		q.sample(real_dt)
 	if mode == "title":
 		hero.pose(dt,0)

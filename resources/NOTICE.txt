@@ -18,3 +18,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Glomma • derivação e simplificação do terreno para Salfrio
+© Kartverket. NDH Glomma MBES 2021, CZMIL 2021 e modelo digital do terreno.
+https://hoydedata.no/ — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+NVE · ELVIS, traçado do Glommavassdraget 002.Z, recortado e suavizado.
+https://www.nve.no/kart/kartdata/vassdragsdata/elvenettverk-elvis/
+Céu de Midgard · Lago d'Isola, Andreas Mischok, Poly Haven, CC0.
+https://polyhaven.com/a/lago_disola

@@ -1,8 +1,16 @@
-# NORDHEIM · 0.3.0
+# NORDHEIM · 0.4.0
 
-**[Baixar Salfrio 0.3 para Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.3.0-midia/android/nordheim-v0.3.0/Nordheim-Salfrio-0.3-arm64.apk)** · [Downloads e notas da prévia](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.3.0)
+**[Baixar NORDHEIM 0.4.0 para Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.4.0-midia/android/nordheim-v0.4.0/Nordheim-Glomma-0.4.0-arm64.apk)** · [Notas da prévia](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.4.0)
+
+![Glomma em Midgard](documentation/capturas/glomma-0.4.jpg)
 
 **O voto do barqueiro** é a primeira missão jogável do projeto. Uma campanha offline em terceira pessoa, com uma área curta de Midgard em desenvolvimento. O projeto usa Godot 4.7.2 estável, GDScript e Blender 4.3.2. Os modelos e as animações são protótipos internos.
+
+O Glomma passa pelo cais de Salfrio. Vire para o rio atrás do ponto inicial e siga pela passarela central. Use **Explorar o Glomma** para acompanhar o curso em um passeio de câmera. Arraste a tela para olhar em volta. Os botões avançam, recuam, pausam e devolvem o controle do personagem no cais. No PC, use E para iniciar, o botão central para olhar e Esc para voltar.
+
+Os ajustes de água oferecem Estática, Corrente e Ondas. O perfil Médio começa com Corrente e reflexos do céu. O Econômico prioriza a superfície estática. A opção de adaptação da resolução continua a depender da escolha do jogador.
+
+[Dados geográficos e arte](research/rendering/GLOMMA.md) · [Testes da versão 0.4](documentation/GLOMMA-0.4.md)
 
 A versão 0.3 integra fogo animado, colisões para a arquitetura e o mobiliário, soleiras transitáveis e novos encaixes para o machado e o escudo. A arquitetura usa lotes com um atlas compartilhado.
 
@@ -42,6 +50,7 @@ Execute na raiz com a versão indicada do Godot no PATH.
 
 ```sh
 tools/qa.sh
+godot --rendering-method gl_compatibility --resolution 800x450 --audio-driver Dummy -s tests/cais.gd -- --profile=2
 godot --headless --fixed-fps 60 -s tests/salfrio.gd
 godot --audio-driver Dummy --rendering-method mobile -s tests/visual.gd
 godot --rendering-method mobile --resolution 854x480 --audio-driver Dummy -- --bench --profile=0 --seconds=30

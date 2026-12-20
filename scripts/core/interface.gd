@@ -64,13 +64,15 @@ func sprint() -> bool:
 	return Input.is_key_pressed(KEY_SHIFT) or stick.length()>.96 or Input.is_joy_button_pressed(0,JOY_BUTTON_LEFT_STICK)
 
 func _process(dt: float) -> void:
-	if game.mode=="play":
+	if game.mode in ["play", "river"]:
 		var aim := Vector2(Input.get_joy_axis(0,JOY_AXIS_RIGHT_X),Input.get_joy_axis(0,JOY_AXIS_RIGHT_Y))
 		if aim.length()>.2:
 			look(aim*dt*620)
 
 func look(delta: Vector2) -> void:
-	if game.mode=="bag":
+	if game.mode == "river":
+		game.valley.river.look(delta * game.q.sensitivity)
+	elif game.mode=="bag":
 		game.mannequin.rotate_y(delta.x*.011)
 	elif game.mode=="play":
 		game.hero.yaw -= delta.x*.004*game.q.sensitivity
@@ -151,12 +153,18 @@ func action(k: String) -> void:
 	if k=="back" or k=="pause":
 		match mode:
 			"play": g.screen("pause")
-			"pause","bag","talk": g.screen("play")
+			"pause","bag","talk","river": g.screen("play")
 			"settings","slots","result","credits": g.screen(g.back)
 			"bench": g.end_bench()
 			"trade": g.screen("talk")
 			"dead": g.screen("title")
 			"title": new_confirm = false
+		return
+	if mode == "river":
+		match k:
+			"previous": g.valley.river.seek(-50.0)
+			"forward": g.valley.river.seek(50.0)
+			"toggle", "use": g.valley.river.toggle()
 		return
 	if k=="bag" and mode in ["bag","play"]:
 		chosen = ""
@@ -307,7 +315,7 @@ func _draw() -> void:
 	var x := w*.5
 	var y := h*.5
 	var mode: String = g.mode
-	if mode not in ["play","title","bench","bag"]:
+	if mode not in ["play","title","bench","bag","river"]:
 		draw_rect(Rect2(Vector2.ZERO,size),Color("06111a9f"))
 	match mode:
 		"title":
@@ -324,8 +332,18 @@ func _draw() -> void:
 			button("slots",76,top+64,332,55,"Carregar jogo")
 			button("settings",76,top+128,332,55,"Configurações")
 			button("credits",76,top+192,332,55,"Créditos")
-			label(w-290,h-27,"VERSÃO DE DESENVOLVIMENTO    0.1",14,MUTED)
+			label(w-290,h-27,"VERSÃO DE DESENVOLVIMENTO    0.4",14,MUTED)
 		"play": play_hud()
+		"river":
+			var river = g.valley.river
+			var fraction: float = (river.progress - river.START) / (river.end_index - river.START)
+			label(40, 62, "Glomma", 36, WHITE, HEAD)
+			label(42, 94, ("%.1f / 6.8 km" % (6.778 * fraction)).replace(".", ","), 21, GOLD)
+			button("back", w-242, 31, 205, 58, "Voltar ao cais")
+			button("previous", x-265, h-96, 150, 58, "− 500 m")
+			var caption := "Pausar" if river.moving else "Continuar"
+			button("toggle", x-100, h-96, 200, 58, "Rever" if river.progress >= river.end_index else caption, true)
+			button("forward", x+115, h-96, 150, 58, "+ 500 m")
 		"bag": inventory()
 		"settings": settings()
 		"pause","dead":
@@ -515,7 +533,7 @@ func dialogue() -> void:
 			button("shield",x+1,y+45,385,59,"Escudo   ·   19")
 		"credits":
 			title = "Nordheim"
-			msg = "O voto do barqueiro   /   Versão de desenvolvimento 0.1\n\nMotor Godot 4.7.2, licença MIT. Modelagem em Blender. Materiais e céu do Poly Haven, CC0. Fontes Cinzel e Lato, SIL OFL. Consulte NOTICE e a biblioteca de pesquisa no projeto."
+			msg = "O voto do barqueiro   /   Versão de desenvolvimento 0.4\n\nMotor Godot 4.7.2, licença MIT. Modelagem em Blender. Materiais e céu do Poly Haven, CC0. Fontes Cinzel e Lato, SIL OFL. Glomma © Kartverket e NVE. Consulte NOTICE no projeto."
 		"result":
 			title = "Travessia   /   Medição"
 			var r: Dictionary = g.gauge.report(g.q,get_viewport().size)

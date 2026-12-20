@@ -80,6 +80,32 @@ func run() -> void:
 	hud.stick = Vector2.ZERO
 	await frames(10)
 	check(p.position.z > 29.5 and p.position.y > .70 and p.is_on_floor(),"Travessia física do cais em %s" % [p.position])
+	var dock_position := p.position
+	var river = game.valley.river
+	check(game.target == -3 and game.prompt == "Explorar o Glomma", "Acesso ao Glomma no cais")
+	hud.action("use")
+	check(game.mode == "river" and river.camera.current, "Percurso do Glomma")
+	hud.action("toggle")
+	var start: Vector3 = river.camera.position
+	await frames(4)
+	check(river.camera.position.is_equal_approx(start), "Pausa no percurso")
+	hud.action("forward")
+	check(river.camera.position.distance_to(start) > 360, "Avanço pelo canal")
+	hud.action("previous")
+	check(river.camera.position.is_equal_approx(start), "Retorno ao primeiro trecho")
+	river.seek(10000)
+	check(not river.moving and river.progress == river.end_index, "Fim do percurso")
+	hud.action("toggle")
+	check(river.moving and river.progress == river.START, "Reinício do percurso")
+	var original: int = game.q.index
+	for i in 6:
+		game.q.select(i)
+		check(river.surface.get_shader_parameter("level") == game.q.choices[7] and
+			river.surface.get_shader_parameter("reflection") == (game.q.choices[6] > 0),
+			"Água e reflexos do perfil " + Quality.NAMES[i])
+	game.q.select(original)
+	hud.action("back")
+	check(p.lens.current and game.mode == "play" and p.position == dock_position, "Volta ao cais sem mover o personagem")
 	p.yaw = 0
 	var foe: Sentry = game.foes[0]
 	p.position = foe.position+Vector3(0,0,1.65)
