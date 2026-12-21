@@ -16,6 +16,7 @@ func _ready() -> void:
 	name = "Glomma"
 	surface.shader = preload("res://shaders/fiorde_salfrio.gdshader")
 	surface.set_shader_parameter("wave", preload("res://assets/environments/glomma/ondulacao.png"))
+	surface.set_shader_parameter("bed", preload("res://assets/environments/salfrio/stone-cor.jpg"))
 	var banks := ShaderMaterial.new()
 	banks.shader = preload("res://shaders/margem_glomma.gdshader")
 	banks.set_shader_parameter("rock", preload("res://assets/environments/salfrio/stone-cor.jpg"))
@@ -29,7 +30,6 @@ func _ready() -> void:
 		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if patch.name.begins_with("Agua"):
 			patch.material_override = surface
-			patch.extra_cull_margin = .10
 		elif patch.name.begins_with("Fundo"):
 			# A profundidade já foi gravada por vértice na superfície opaca.
 			patch.visible = false

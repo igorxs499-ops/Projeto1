@@ -332,7 +332,7 @@ func _draw() -> void:
 			button("slots",76,top+64,332,55,"Carregar jogo")
 			button("settings",76,top+128,332,55,"Configurações")
 			button("credits",76,top+192,332,55,"Créditos")
-			label(w-290,h-27,"VERSÃO DE DESENVOLVIMENTO    0.4",14,MUTED)
+			label(w-290,h-27,"VERSÃO DE DESENVOLVIMENTO    0.4.1",14,MUTED)
 		"play": play_hud()
 		"river":
 			var river = g.valley.river
@@ -533,7 +533,7 @@ func dialogue() -> void:
 			button("shield",x+1,y+45,385,59,"Escudo   ·   19")
 		"credits":
 			title = "Nordheim"
-			msg = "O voto do barqueiro   /   Versão de desenvolvimento 0.4\n\nMotor Godot 4.7.2, licença MIT. Modelagem em Blender. Materiais e céu do Poly Haven, CC0. Fontes Cinzel e Lato, SIL OFL. Glomma © Kartverket e NVE. Consulte NOTICE no projeto."
+			msg = "O voto do barqueiro   /   Versão de desenvolvimento 0.4.1\n\nMotor Godot 4.7.2, licença MIT. Modelagem em Blender. Materiais e céu do Poly Haven, CC0. Fontes Cinzel e Lato, SIL OFL. Glomma © Kartverket e NVE. Consulte NOTICE no projeto."
 		"result":
 			title = "Travessia   /   Medição"
 			var r: Dictionary = g.gauge.report(g.q,get_viewport().size)

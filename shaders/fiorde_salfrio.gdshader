@@ -1,71 +1,75 @@
 shader_type spatial;
-render_mode cull_back, diffuse_lambert, specular_schlick_ggx;
+render_mode cull_back, ambient_light_disabled, diffuse_lambert, specular_schlick_ggx;
+#include "res://shaders/serra_glomma.gdshaderinc"
 
 uniform sampler2D wave : repeat_enable, filter_linear_mipmap;
+uniform sampler2D panorama : source_color, repeat_enable, filter_linear_mipmap;
+uniform sampler2D bed : source_color, repeat_enable, filter_linear_mipmap;
+uniform mat3 sky_orientation;
 uniform int level = 1;
 uniform bool reflection = true;
+
 varying vec2 world_xz;
 varying vec2 flow;
 
 void vertex() {
 	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	flow = UV2;
-	// UV contém profundidade e distância até terra firme, ambas em metros.
-	if (level >= 2) {
-		float swell = sin(dot(world_xz, vec2(0.49, 0.25)) + TIME * 1.38);
-		swell += 0.57 * sin(dot(world_xz, vec2(-0.23, 0.63)) - TIME * 1.72);
-		VERTEX.y += swell * 0.032 * smoothstep(0.1, 2.0, UV.x);
-	}
 }
 
 void fragment() {
-	float depth = max(0.0, UV.x);
-	float bank = max(0.0, UV.y);
-	float offshore = smoothstep(0.0, 6.0, depth);
-	float time = level == 0 ? 0.0 : TIME;
-	// Duas fases de advecção evitam esticar a textura nas curvas.
-	vec2 drift = flow * mix(0.27, 0.94, offshore);
-	float phase = fract(time * 0.19);
-	float other = fract(phase + 0.5);
-	vec2 p = world_xz * 0.077;
-	vec3 ripples = texture(wave, p - phase * drift * 0.48).rgb;
+	// UV.x guarda a profundidade e UV.y a distância até a margem, em metros.
+	float depth = max(UV.x, 0.0);
+	float bank = max(UV.y, 0.0);
+	float time = level > 0 ? TIME : 0.0;
+	float current = mix(0.22, 0.83, smoothstep(0.2, 6.0, depth));
+	vec2 water_xz = world_xz - flow * (time * current);
+	vec2 swell = texture(wave, water_xz * 0.049 - vec2(0.011, 0.014) * time).rg - 0.5;
+	vec2 slope = swell * 0.30;
 	if (level > 0) {
-		vec3 next = texture(wave, p - other * drift * 0.48 + vec2(0.27, 0.51)).rgb;
-		ripples = mix(next, ripples, 1.0 - abs(phase * 2.0 - 1.0));
+		mat2 rotation = mat2(vec2(0.819, 0.574), vec2(-0.574, 0.819));
+		vec2 ripple = texture(wave, rotation * water_xz * 0.116 + vec2(0.013, -0.038) * time).ba - 0.5;
+		slope += transpose(rotation) * ripple * 0.22;
+		if (level == 2) {
+			vec2 wavelet = texture(wave, world_xz * 0.237 - vec2(0.053, 0.024) * time).ba - 0.5;
+			slope += wavelet * 0.13;
+		}
 	}
-	// Vento em escala maior quebra a repetição das marolas entre faixas de corrente.
-	vec3 wind_field = texture(wave, world_xz * 0.006 + vec2(time * 0.005, 0.0)).rgb;
-	float wind_band = wind_field.b;
-	vec2 slope = (ripples.rg - 0.5) * vec2(0.36, 0.29);
-	if (level >= 2) {
-		vec2 wind = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * world_xz;
-		vec3 capillary = texture(wave, wind * 0.264 + vec2(time * 0.13, time * 0.024)).rgb;
-		slope += (capillary.rg - 0.5) * vec2(0.18, 0.13);
-	}
-	float distance_fade = 1.0 - 0.47 * smoothstep(25.0, 145.0, -VERTEX.z);
-	slope *= (0.69 + 0.68 * wind_band) * distance_fade * mix(0.56, 1.0, smoothstep(0.0, 2.6, bank));
-	slope += (wind_field.rg - 0.5) * vec2(0.143, 0.114);
+	slope *= mix(0.66, 1.0, smoothstep(0.0, 2.4, depth));
 	vec3 normal = normalize(vec3(slope.x, 1.0, slope.y));
 	NORMAL = mat3(VIEW_MATRIX) * normal;
-	float facing = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
-	float grazing = pow(1.0 - facing, 4.0);
-	vec3 sediment = vec3(0.123, 0.119, 0.077);
-	vec3 shallows = vec3(0.041, 0.087, 0.075);
-	vec3 deep = vec3(0.012, 0.044, 0.048);
-	vec3 base = mix(mix(sediment, shallows, smoothstep(0.0, 0.86, depth)), deep, offshore);
-	float wash = 1.0 - smoothstep(0.03, 0.25, depth + 0.14 * (ripples.b - 0.5));
-	float foam = wash * smoothstep(0.57, 0.84, ripples.b);
-	base *= (0.91 + 0.18 * ripples.b) * mix(0.72, 1.0, smoothstep(0.0, 10.0, bank));
-	ALBEDO = mix(base, vec3(0.44, 0.48, 0.43), foam * 0.68);
-	ROUGHNESS = reflection ? mix(0.205, 0.082, offshore) + 0.065 * ripples.b : 0.83;
-	// A silhueta das margens escurece os reflexos rasantes.
-	vec3 reflected = reflect(mat3(INV_VIEW_MATRIX) * (-VIEW), normal);
-	float across = abs(dot(reflected.xz, vec2(-flow.y, flow.x)));
-	float bank_angle = across * 14.0 / (bank + 40.0);
-	float sky = smoothstep(bank_angle - 0.055, bank_angle + 0.045, reflected.y);
-	SPECULAR = reflection ? mix(0.13, 0.38, sky) : 0.06;
-	ROUGHNESS += (1.0 - sky) * 0.21;
-	// Componente difusa da luz do céu encoberto, reduzida à sombra das margens.
-	EMISSION = vec3(0.16, 0.21, 0.24) * grazing * (reflection ? 0.29 + sky * 0.65 : 0.23)
-		* smoothstep(0.0, 4.0, bank);
+	vec3 view = mat3(INV_VIEW_MATRIX) * VIEW;
+
+	// Extinção por canal no volume. O padrão das ondas nunca modula a cor difusa.
+	vec3 deep = vec3(0.016, 0.047, 0.041);
+	vec3 bottom = vec3(0.17, 0.145, 0.103);
+	if (depth < 2.2 && level > 0) {
+		vec2 bed_uv = (world_xz + slope * min(depth, 1.3) * 0.65) * 0.65;
+		bottom *= mix(0.58, 1.10, texture(bed, bed_uv).r);
+	}
+	vec3 loss = exp2(-vec3(3.7, 2.15, 1.61) * depth);
+	vec3 body = mix(deep, bottom, loss);
+	float fresnel = 0.0204 + 0.9796 * pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 5.0);
+	float reflected_weight = reflection ? fresnel : fresnel * 0.25;
+	vec3 reflected_light = vec3(0.21, 0.29, 0.34);
+	if (reflection) {
+		vec3 ray = reflect(-view, normal);
+		vec3 sky_ray = sky_orientation * ray;
+		vec2 uv = vec2(atan(sky_ray.x, -sky_ray.z) / TAU + 1.0,
+				acos(clamp(sky_ray.y, 0.0, 1.0)) / PI);
+		uv.x = fract(uv.x);
+		vec3 hdr = textureLod(panorama, glomma_panorama_uv(uv), 2.4).rgb;
+		// Aproxima a oclusão das margens em reflexos rasantes, preservando o céu aberto.
+		float cross_stream = abs(dot(ray.xz, vec2(-flow.y, flow.x)));
+		float bank_angle = cross_stream * 12.0 / (bank + 25.0);
+		float open_sky = smoothstep(-0.06, 0.10, ray.y - bank_angle);
+		vec3 sky = glomma_sky_color(hdr, ray.y);
+		reflected_light = mix(vec3(0.024, 0.046, 0.039), sky, 0.18 + 0.82 * open_sky);
+	}
+
+	// A parcela difusa recebe as sombras do cais. A radiância refletida usa Fresnel.
+	ALBEDO = body * (1.0 - reflected_weight) * 0.38;
+	EMISSION = body * (1.0 - reflected_weight) * 0.66 + reflected_light * reflected_weight;
+	ROUGHNESS = reflection ? 0.11 : 0.72;
+	SPECULAR = reflection ? 0.29 : 0.04;
 }

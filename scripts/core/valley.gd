@@ -117,6 +117,8 @@ func _land() -> void:
 	collider.position.z = -18.0
 	solids.add_child(collider)
 	add_child(river)
+	river.surface.set_shader_parameter("panorama", SKY)
+	river.surface.set_shader_parameter("sky_orientation", Basis.from_euler(env.sky_rotation).inverse())
 	for side: int in [-1,1]:
 		solid(Vector3(side*65,5,-12),Vector3(1,40,130))
 	solid(Vector3(0,5,-63),Vector3(132,40,1))

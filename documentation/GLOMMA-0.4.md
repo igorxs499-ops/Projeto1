@@ -32,3 +32,20 @@ godot --resolution 800x450 --rendering-method gl_compatibility --audio-driver Du
 ## APK de desenvolvimento
 
 Pacote org.nordheim.mare, versão 0.4.0, código 4, ARM64, API mínima 24. O APK usa o mesmo certificado de desenvolvimento da versão 0.3. O exportador Godot transferiu o conteúdo do ícone temático para icon.xml e deixou uma referência redundante no índice de recursos. Para esta entrega, a cópia do XML do template foi incluída também no caminho original res/mipmap-anydpi-v26/themed_icon.xml antes de realinhar e assinar o APK. As verificações do manifesto, dos arquivos do jogo, da assinatura, da ausência de permissão de internet e do alinhamento de 16 KiB passaram.
+
+## Correção 0.4.1
+
+A ondulação foi separada da cor difusa, com dois campos cruzados de inclinação. O reflexo usa o panorama HDR da cena e cresce em ângulos rasantes. A profundidade controla a visibilidade do sedimento. A superfície continua opaca, com as opções Estática, Corrente e Ondas.
+
+![Glomma 0.4.1 no renderizador Mobile](capturas/glomma-0.4.1.jpg)
+
+A inspeção comparou quatro câmeras fixas no cais, no raso e no rio. No Mobile, dois quadros da mesma câmera separados por cerca de 0,7 s mostraram mudanças na área da água. A renderização passou em Mobile e Compatibility. As 160 verificações automatizadas passaram. O APK ARM64 foi verificado com API mínima 24, versão 0.4.1 e certificado de desenvolvimento da versão anterior.
+
+Mesmo percurso original do cais em Compatibility, Linux e llvmpipe, com uma nova medição das duas versões nesta sessão. Os picos de chamadas e de primitivas ficaram iguais em cada perfil.
+
+| Perfil | Mediana 0.4.0 → 0.4.1 (ms) | P95 0.4.0 → 0.4.1 (ms) | Memória de vídeo 0.4.0 → 0.4.1 (MiB) |
+|---|---:|---:|---:|
+| Econômico | 42,4 → 41,2 | 112,9 → 104,3 | 187,4 → 187,7 |
+| Médio | 96,5 → 93,4 | 368,3 → 377,5 | 188,1 → 188,4 |
+
+A mediana caiu nos dois perfis. O P95 do Médio subiu 2,5%. FPS, temperatura e estabilidade em Android físico seguem pendentes.

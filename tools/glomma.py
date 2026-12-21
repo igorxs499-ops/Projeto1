@@ -21,23 +21,27 @@ RANDOM = np.random.default_rng(10921)
 
 
 def ripple_map():
-    # Espectro direcional periódico. As derivadas dão as inclinações, sem costuras.
+    """Grava dois campos periódicos de inclinação em RG e BA."""
     size = 512
-    ky, kx = np.meshgrid(np.fft.fftfreq(size) * size, np.fft.fftfreq(size) * size,
-                         indexing="ij")
+    generator = np.random.default_rng(96421)
+    k = np.fft.fftfreq(size) * size
+    ky, kx = np.meshgrid(k, k, indexing="ij")
     radius = np.hypot(kx, ky)
-    def band(x, y, peak, exponent):
-        r = np.hypot(x, y)
-        weight = (r / peak) ** 2 / (1 + (r / peak) ** exponent)
-        return np.fft.fft2(RANDOM.normal(size=r.shape)) * weight * np.exp(-(radius / 174) ** 4)
-    spectrum = band(kx * .85, ky * 2.8, 13, 5.8) + .13 * band(kx - .45 * ky, ky * 1.8, 47, 5.5)
-    def normalize(a):
-        value = np.fft.ifft2(a).real
-        return value / value.std()
-    dx, dz = normalize(1j * kx * spectrum), normalize(1j * ky * spectrum)
-    crest = normalize(spectrum) + .35 * normalize(band(kx, ky, 80, 4.6))
-    texels = np.stack([.5 + .145 * dx, .5 + .145 * dz, .5 + .17 * crest], axis=2)
-    Image.fromarray(np.uint8(np.clip(texels * 255, 0, 255))).save(OUT / "ondulacao.png")
+
+    def slopes(peak, spread, direction, anisotropy):
+        directional = (np.cos(direction) * kx + np.sin(direction) * ky) / np.maximum(radius, 1.)
+        weights = np.exp(-.5 * (np.log(np.maximum(radius, 1.) / peak) / spread) ** 2)
+        weights *= 1. + anisotropy * directional ** 2
+        weights *= np.exp(-(radius / 142) ** 4)
+        field = np.fft.fft2(generator.normal(size=radius.shape)) * weights
+        field[0, 0] = 0
+        dx, dy = (np.fft.ifft2(1j * axis * field).real for axis in (kx, ky))
+        scale = .125 / np.sqrt((dx.var() + dy.var()) * .5)
+        return .5 - dx * scale, .5 - dy * scale
+
+    pixels = np.stack((*slopes(12.5, .40, .83, 1.5), *slopes(19., .5, -.64, 1.15)), axis=2)
+    encoded = np.clip(np.rint(pixels * 255), 0, 255).astype(np.uint8)
+    Image.fromarray(encoded).save(OUT / "ondulacao.png")
 
 
 class Glb:

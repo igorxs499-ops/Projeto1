@@ -1,12 +1,12 @@
-# NORDHEIM · 0.4.0
+# NORDHEIM · 0.4.1
 
-**[Baixar NORDHEIM 0.4.0 para Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.4.0-midia/android/nordheim-v0.4.0/Nordheim-Glomma-0.4.0-arm64.apk)** · [Notas da prévia](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.4.0)
+**[Baixar APK Android ARM64](https://github.com/igorxs499-ops/Projeto1/raw/refs/tags/nordheim-v0.4.1-midia/android/nordheim-v0.4.1/Nordheim-Glomma-0.4.1-arm64.apk)** · [Notas da versão](https://github.com/igorxs499-ops/Projeto1/releases/tag/nordheim-v0.4.1)
 
-![Glomma em Midgard](documentation/capturas/glomma-0.4.jpg)
+![Glomma 0.4.1 no Godot Mobile](documentation/capturas/glomma-0.4.1.jpg)
 
 **O voto do barqueiro** é a primeira missão jogável do projeto. Uma campanha offline em terceira pessoa, com uma área curta de Midgard em desenvolvimento. O projeto usa Godot 4.7.2 estável, GDScript e Blender 4.3.2. Os modelos e as animações são protótipos internos.
 
-O Glomma passa pelo cais de Salfrio. Vire para o rio atrás do ponto inicial e siga pela passarela central. Use **Explorar o Glomma** para acompanhar o curso em um passeio de câmera. Arraste a tela para olhar em volta. Os botões avançam, recuam, pausam e devolvem o controle do personagem no cais. No PC, use E para iniciar, o botão central para olhar e Esc para voltar.
+A atualização 0.4.1 refaz a superfície do Glomma com marolas cruzadas, reflexo dependente do ângulo e fundo visível no raso. O Glomma passa pelo cais de Salfrio. Vire para o rio atrás do ponto inicial e siga pela passarela central. Use **Explorar o Glomma** para acompanhar o curso em um passeio de câmera. Arraste a tela para olhar em volta. Os botões avançam, recuam, pausam e devolvem o controle do personagem no cais. No PC, use E para iniciar, o botão central para olhar e Esc para voltar.
 
 Os ajustes de água oferecem Estática, Corrente e Ondas. O perfil Médio começa com Corrente e reflexos do céu. O Econômico prioriza a superfície estática. A opção de adaptação da resolução continua a depender da escolha do jogador.
 
